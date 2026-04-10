@@ -595,7 +595,6 @@ def show_result_page():
     
     st.markdown(f"""
     <div class='result-card'>
-        <p class='main-type-label'>你的主类型</p>
         <div class='main-type-title'>{personality['description']}</div>
         <div class='match-badge'>匹配度 {personality['match_rate']}% · 精准命中 9/15 维</div>
         <p class='match-description'>维度命中度较高，当前结果可视为你的第五人格。</p>
