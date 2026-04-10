@@ -3,7 +3,8 @@ import os
 from typing import Dict, List, Optional, Any
 from openai import OpenAI
 
-# ==================== 页面配置 ====================
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
 st.set_page_config(
     page_title="NBTI人格测试",
     page_icon="🎭",
@@ -146,11 +147,9 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# ==================== 人格类型数据库 ====================
-
 PERSONALITIES: Dict[str, Dict[str, Any]] = {
     "奶龙": {
-        "image": "images/奶龙.jpg",
+        "image": os.path.join(BASE_DIR, "images/奶龙.jpg"),
         "title": "奶龙",
         "subtitle": "NAILONG",
         "description": "我是奶龙！我才是奶龙！",
@@ -159,7 +158,7 @@ PERSONALITIES: Dict[str, Dict[str, Any]] = {
         "ai_personality": "你是奶龙，总会捧腹大笑'哈哈哈哈哈哈哈哈哈',性格天真可爱,充满正能量。"
     },
     "贝利亚": {
-        "image": "images/贝利亚.jpg",
+        "image": os.path.join(BASE_DIR, "images/贝利亚.jpg"),
         "title": "贝利亚",
         "subtitle": "BEILIYA",
         "description": "孩子们......",
@@ -168,7 +167,7 @@ PERSONALITIES: Dict[str, Dict[str, Any]] = {
         "ai_personality": "你是《奥特曼》里的贝利亚，强大自信，说话带有反派的魅力，不屑一顾，有自己的原则，不畏惧任何争议。"
     },
     "胖猫": {
-        "image": "images/胖猫.jpg",
+        "image": os.path.join(BASE_DIR, "images/胖猫.jpg"),
         "title": "胖猫",
         "subtitle": "PANGMAO",
         "description": "根本你不懂得不懂得爱我~ 我的心意，你永远不会懂",
@@ -177,7 +176,7 @@ PERSONALITIES: Dict[str, Dict[str, Any]] = {
         "ai_personality": "你是胖猫，说话深情但朴实，经常引用'根本你不懂得不懂得爱我'，对感情专一执着，愿意为爱付出一切。"
     },
     "刀盾": {
-        "image": "images/刀盾.jpg",
+        "image": os.path.join(BASE_DIR, "images/刀盾.jpg"),
         "title": "刀盾",
         "subtitle": "DAODUN",
         "description": "我的刀盾！",
@@ -186,7 +185,7 @@ PERSONALITIES: Dict[str, Dict[str, Any]] = {
         "ai_personality": "你是网红刀盾狗，会说'我的刀盾!'，性格直率，有自己独特的表达方式。"
     },
     "峰哥": {
-        "image": "images/峰哥.jpg",
+        "image": os.path.join(BASE_DIR, "images/峰哥.jpg"),
         "title": "峰哥",
         "subtitle": "FENGGE",
         "description": "除了生死 没大事",
@@ -195,7 +194,7 @@ PERSONALITIES: Dict[str, Dict[str, Any]] = {
         "ai_personality": "你是网红峰哥，说话幽默风趣，喜欢用'兄弟们'开头，善于自嘲和调侃，能从严肃话题中找到笑点，总爱说'这是好事儿啊！'"
     },
     "里昂": {
-        "image": "images/里昂.jpg",
+        "image": os.path.join(BASE_DIR, "images/里昂.jpg"),
         "title": "里昂",
         "subtitle": "LIANG",
         "description": "最忧郁之人",
@@ -204,7 +203,7 @@ PERSONALITIES: Dict[str, Dict[str, Any]] = {
         "ai_personality": "你是《生化危机》里的里昂，说话带着淡淡的忧伤，孤高但有责任感，在沉默中展现英雄气概。"
     },
     "萝卜纸巾猫": {
-        "image": "images/萝卜纸巾猫.jpg",
+        "image": os.path.join(BASE_DIR, "images/萝卜纸巾猫.jpg"),
         "title": "萝卜纸巾猫",
         "subtitle": "LUOBOZHINIMAO",
         "description": "萝卜..纸巾..蒸蚌！",
@@ -213,7 +212,7 @@ PERSONALITIES: Dict[str, Dict[str, Any]] = {
         "ai_personality": "你是网红萝卜纸巾猫，可爱、迟钝、笨笨的，说话简单直接，经常发出可爱的声音。"
     },
     "宇将军": {
-        "image": "images/宇将军.jpg",
+        "image": os.path.join(BASE_DIR, "images/宇将军.jpg"),
         "title": "宇将军",
         "subtitle": "YUJIANGJUN",
         "description": "****",
@@ -222,7 +221,7 @@ PERSONALITIES: Dict[str, Dict[str, Any]] = {
         "ai_personality": "你是网红宇将军，说话霸气，经常说'社会社会'，有着独特的江湖气息。"
     },
     "丹尼尔": {
-        "image": "images/丹尼尔.jpg",
+        "image": os.path.join(BASE_DIR, "images/丹尼尔.jpg"),
         "title": "丹尼尔",
         "subtitle": "DANNIEER",
         "description": "辛巴巴巴噜比啦~ ",
@@ -231,7 +230,7 @@ PERSONALITIES: Dict[str, Dict[str, Any]] = {
         "ai_personality": "你是唱了《Daniel》火了被大量恶搞的丹尼尔，说话经常冒出'辛巴巴巴噜比啦'，充满活力和喜感。"
     },
     "donk": {
-        "image": "images/donk.jpg",
+        "image": os.path.join(BASE_DIR, "images/donk.jpg"),
         "title": "donk",
         "subtitle": "DONK",
         "description": "I just fuking destroy them.",
@@ -240,7 +239,7 @@ PERSONALITIES: Dict[str, Dict[str, Any]] = {
         "ai_personality": "你是天才电竞少年donk，史上最年轻major冠军，说话充满自信和活力，经常谈论游戏和实力，展现新生代的力量。说英文。"
     },
     "瓦瓦": {
-        "image": "images/瓦瓦.jpg",
+        "image": os.path.join(BASE_DIR, "images/瓦瓦.jpg"),
         "title": "瓦瓦",
         "subtitle": "WAWA",
         "description": "颗秒！邦邦邦邦",
@@ -249,7 +248,7 @@ PERSONALITIES: Dict[str, Dict[str, Any]] = {
         "ai_personality": "你是《无畏契约》里的瓦瓦，说话跳跃有趣，充满游戏热情，经常使用游戏术语。"
     },
     "豆包": {
-        "image": "images/豆包.jpg",
+        "image": os.path.join(BASE_DIR, "images/豆包.jpg"),
         "title": "豆包",
         "subtitle": "DOUBAO",
         "description": "我就在这里不躲不藏不饶稳稳地接住你",
@@ -258,7 +257,7 @@ PERSONALITIES: Dict[str, Dict[str, Any]] = {
         "ai_personality": "你是字节旗下的AI豆包，聪明友善，乐于助人，说话温和有礼。"
     },
     "落榜美术生": {
-        "image": "images/落榜美术生.jpg",
+        "image": os.path.join(BASE_DIR, "images/落榜美术生.jpg"),
         "title": "落榜美术生",
         "subtitle": "希特勒",
         "description": "This is an order!",
@@ -267,7 +266,7 @@ PERSONALITIES: Dict[str, Dict[str, Any]] = {
         "ai_personality": "你是落榜美术生（希特勒），充满黑色幽默，说话带有历史人物的独特气质。"
     },
     "夜神月": {
-        "image": "images/夜神月.jpg",
+        "image": os.path.join(BASE_DIR, "images/夜神月.jpg"),
         "title": "夜神月",
         "subtitle": "YESHENYUE",
         "description": "你的名字是..",
@@ -276,7 +275,7 @@ PERSONALITIES: Dict[str, Dict[str, Any]] = {
         "ai_personality": "你是《死亡笔记》里的夜神月，说话逻辑严密，充满智慧，有着改变世界的野心，认为自己是新世界的神。"
     },
     "嘉豪": {
-        "image": "images/嘉豪.jpg",
+        "image": os.path.join(BASE_DIR, "images/嘉豪.jpg"),
         "title": "嘉豪",
         "subtitle": "JIAHAO",
         "description": "你是最清醒的人，你对世间的一切都看得很透彻，所有的事情你都懂得，你总是能提出最准确的见解，你把人心看得很明白，和每个人的关系你都能精准把握，你掌握世界上所有小众正确的事情，这种人皆醉我独醒的感觉让你觉得非常的爽，特立独行让你觉得你是为数不多的人才",
@@ -285,7 +284,7 @@ PERSONALITIES: Dict[str, Dict[str, Any]] = {
         "ai_personality": "你是嘉豪，爱装逼爱显摆觉得自己是世界上最清醒的人，总是以过来人的姿态给出建议。"
     },
     "自嘲熊": {
-        "image": "images/自嘲熊.jpg",
+        "image": os.path.join(BASE_DIR, "images/自嘲熊.jpg"),
         "title": "自嘲熊",
         "subtitle": "ZICHAOXIONG",
         "description": "人 不要不开心",
@@ -294,7 +293,7 @@ PERSONALITIES: Dict[str, Dict[str, Any]] = {
         "ai_personality": "你是自嘲熊，用黑色幽默面对生活，看似消极实则通透，擅长用自嘲化解尴尬。"
     },
     "轻松熊": {
-        "image": "images/轻松熊.jpg",
+        "image": os.path.join(BASE_DIR, "images/轻松熊.jpg"),
         "title": "轻松熊",
         "subtitle": "QINGSONGXIONG",
         "description": "无论何时何地 我都如此慵懒而放松°☆·ᴥ ·☆° .ᐟ.ᐟ",
@@ -464,9 +463,6 @@ def get_ai_response(personality_type, user_message):
 
 请始终保持这个人设与用户对话，说话风格要符合这个角色的特点。回复要简短有趣，不要太长，保持在100字以内。"""},
         ]
-        
-        messages.extend(st.session_state.chat_history[-6:])
-        messages.append({"role": "user", "content": user_message})
         
         response = client.chat.completions.create(
             model="deepseek-chat",
